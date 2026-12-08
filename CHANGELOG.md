@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.3](https://github.com/koki-develop/claude-renovate-review/compare/v1.3.2...v1.3.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* stop using claude-denied-tools ([#51](https://github.com/koki-develop/claude-renovate-review/issues/51)) ([19e7541](https://github.com/koki-develop/claude-renovate-review/commit/19e754100c2425b10d497368b88aacc15a3bed19))
+
 ## [1.3.2](https://github.com/koki-develop/claude-renovate-review/compare/v1.3.1...v1.3.2) (2026-10-30)
 
 
