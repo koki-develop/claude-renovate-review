@@ -9,8 +9,8 @@ This is a GitHub Action that reviews Renovate pull requests using Claude Code. I
 ## Key Files
 
 - `action.yml`: Main GitHub Action configuration defining inputs, outputs, and execution steps
-- `extract.js`: Node.js script that parses Claude Code execution logs to extract review reports and blocked tool executions
-- `docs/README.md`: User documentation with usage examples and configuration details
+- `schema.json`: JSON schema for Claude Code's structured output (`report` and `safety_assessment`)
+- `README.md`: User documentation with usage examples and configuration details
 - `.github/workflows/release-please.yml`: Automated release workflow using release-please
 
 ## Architecture
@@ -21,7 +21,7 @@ The action follows this execution flow:
 2. **PR Analysis**: Fetches PR details using GitHub CLI (`gh pr view`)
 3. **Tool Preparation**: Converts allowed tools list to comma-separated format, automatically adds `Bash(gh pr diff:*)` to allowed tools
 4. **Claude Code Execution**: Invokes Claude Code base action to review the PR with specific prompts
-5. **Result Extraction**: Parses execution logs to extract the review report and any blocked tool attempts
+5. **Result Extraction**: Reads the review report and safety assessment from Claude Code's structured output
 6. **Output Generation**: Creates GitHub Action summary and optionally posts a comment on the PR
 
 ## Development Commands
@@ -43,13 +43,6 @@ zizmor .github/workflows/
 ```
 
 ## Key Implementation Details
-
-### Log Extraction Logic (extract.js)
-
-- Processes Claude Code execution logs from `CLAUDE_CODE_EXECUTION_FILE` environment variable
-- Searches for review reports starting with "## Renovate PR Review Results"
-- Tracks tool uses and identifies blocked tool executions
-- Generates formatted output with blocked tools section when permissions were denied
 
 ### Tool Permissions
 
@@ -76,4 +69,3 @@ When testing changes:
 - Ensure the action handles missing PR numbers gracefully
 - Verify both authentication methods work (API key and OAuth token)
 - Test comment creation and update functionality
-- Validate extraction of blocked tool executions
